@@ -1,0 +1,15 @@
+fastapi==0.124.4
+uvicorn[standard]==0.38.0
+transformers==4.57.3
+
+# Check previous versions of torch and torchvision compatibility
+# https://pytorch.org/get-started/previous-versions/
+https://download.pytorch.org/whl/cpu/torch-2.6.0%2Bcpu-cp311-cp311-linux_x86_64.whl#sha256=5b6ae523bfb67088a17ca7734d131548a2e60346c622621e4248ed09dd0790cc
+https://download.pytorch.org/whl/cpu/torchvision-0.21.0%2Bcpu-cp311-cp311-linux_x86_64.whl#sha256=d67081026aad9642c46d3b14035f8ae69117468c09a07d628f3eafc7ae74841f
+
+pillow==12.0.0
+redis==7.1.0
+python-multipart==0.0.20
+numpy==2.3.5                
+-f https://download.pytorch.org/whl/cpu/torch 
+# -f https://download.pytorch.org/whl/cpu/torch_stable.html

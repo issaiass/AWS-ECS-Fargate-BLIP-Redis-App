@@ -1,0 +1,120 @@
+{
+    "compatibilities": [
+        "EC2",
+        "MANAGED_INSTANCES",
+        "FARGATE"
+    ],
+    "containerDefinitions": [
+        {
+            "cpu": 2048,
+            "environment": [
+                {
+                    "name": "REDIS_HOST",
+                    "value": "localhost"
+                },
+                {
+                    "name": "USE_CACHE",
+                    "value": "false"
+                }
+            ],
+            "environmentFiles": [],
+            "essential": true,
+            "image": "####.dkr.ecr.us-east-1.amazonaws.com/blip-backend@sha256:####",
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/blip-ecs-task",
+                    "awslogs-create-group": "true",
+                    "awslogs-region": "us-east-1",
+                    "awslogs-stream-prefix": "ecs"
+                },
+                "secretOptions": []
+            },
+            "memory": 3072,
+            "mountPoints": [],
+            "name": "blip-backend",
+            "portMappings": [
+                {
+                    "appProtocol": "http",
+                    "containerPort": 8000,
+                    "hostPort": 8000,
+                    "name": "blip-backend-8000",
+                    "protocol": "tcp"
+                }
+            ],
+            "systemControls": [],
+            "ulimits": [],
+            "volumesFrom": []
+        },
+        {
+            "cpu": 2048,
+            "environment": [],
+            "environmentFiles": [],
+            "essential": false,
+            "image": "redis:latest",
+            "memory": 3072,
+            "mountPoints": [],
+            "name": "redis-cache",
+            "portMappings": [
+                {
+                    "containerPort": 6379,
+                    "hostPort": 6379,
+                    "name": "redis-cache-6379",
+                    "protocol": "tcp"
+                }
+            ],
+            "systemControls": [],
+            "volumesFrom": []
+        }
+    ],
+    "cpu": "4096",
+    "enableFaultInjection": false,
+    "executionRoleArn": "arn:aws:iam::####:role/ecsTaskExecutionRole",
+    "family": "blip-ecs-task",
+    "memory": "8192",
+    "networkMode": "awsvpc",
+    "placementConstraints": [],
+    "registeredAt": "2025-12-15T04:51:05.823Z",
+    "registeredBy": "arn:aws:iam::####:root",
+    "requiresAttributes": [
+        {
+            "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+        },
+        {
+            "name": "ecs.capability.execution-role-awslogs"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.21"
+        },
+        {
+            "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+            "name": "ecs.capability.task-eni"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.29"
+        }
+    ],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "revision": 3,
+    "runtimePlatform": {
+        "cpuArchitecture": "X86_64",
+        "operatingSystemFamily": "LINUX"
+    },
+    "status": "ACTIVE",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:####:task-definition/blip-ecs-task:3",
+    "volumes": [],
+    "tags": []
+}
