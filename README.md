@@ -180,7 +180,6 @@ blip-redis/
 ├── 01 - BLIP Tests/                            Google Colab notebook for model testing
 ├── 02 - Backend Tests/                         Local backend testing scripts (earlier iteration)
 ├── docs/                                       AWS deployment guides
-└── CLAUDE.md                                   Developer guidance (environment setup, architecture)
 ```
 
 </details>
